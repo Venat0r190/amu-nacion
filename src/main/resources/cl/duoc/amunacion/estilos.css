@@ -1,0 +1,191 @@
+
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: #f4f6f9;
+}
+
+/* Encabezado principal */
+.header-panel {
+    -fx-background-color: #1e293b;
+    -fx-padding: 18 24 18 24;
+}
+
+.header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+/* Barra de filtros */
+.filter-bar {
+    -fx-background-color: #334155;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+}
+
+.filter-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+}
+
+.counter-label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+/* Botones */
+.btn-primario {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-primario:hover { -fx-background-color: #059669; }
+
+.btn-editar {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-editar:hover { -fx-background-color: #2563eb; }
+
+.btn-avanzar {
+    -fx-background-color: #f59e0b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-avanzar:hover { -fx-background-color: #d97706; }
+
+.btn-eliminar {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-eliminar:hover { -fx-background-color: #dc2626; }
+
+.btn-secundario {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #334155;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.btn-secundario:hover { -fx-background-color: #cbd5e1; }
+
+/* Tabla y leyenda */
+.tabla-ventas {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+}
+
+.footer-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 24 14 24;
+}
+
+/* =============================================================================
+   VARIANTE I2: ESTILOS DIFERENCIADOS POR ESTADO DE VENTA EN LA TABLA
+   ============================================================================= */
+
+/* Estado 1: EN_TRAMITE -> Tono ámbar suave */
+.table-row-cell.fila-en-tramite {
+    -fx-background-color: #fef3c7;
+}
+.table-row-cell.fila-en-tramite:selected {
+    -fx-background-color: #fde68a;
+    -fx-text-background-color: #1e293b;
+}
+
+/* Estado 2: AUTORIZADA -> Tono azul celeste suave */
+.table-row-cell.fila-autorizada {
+    -fx-background-color: #dbeafe;
+}
+.table-row-cell.fila-autorizada:selected {
+    -fx-background-color: #bfdbfe;
+    -fx-text-background-color: #1e293b;
+}
+
+/* Estado 3: ENTREGADA -> Tono verde menta suave */
+.table-row-cell.fila-entregada {
+    -fx-background-color: #dcfce7;
+}
+.table-row-cell.fila-entregada:selected {
+    -fx-background-color: #bbf7d0;
+    -fx-text-background-color: #1e293b;
+}
+
+/* Formularios secundarios */
+.form-container {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20 24 20 24;
+}
+
+.form-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.section-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.subpanel-arma {
+    -fx-background-color: #f8fafc;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+}
+
+.error-label {
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Badges de leyenda visual para I2 */
+.badge-tramite {
+    -fx-background-color: #fef3c7;
+    -fx-border-color: #f59e0b;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+}
+.badge-autorizada {
+    -fx-background-color: #dbeafe;
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+}
+.badge-entregada {
+    -fx-background-color: #dcfce7;
+    -fx-border-color: #10b981;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+}
