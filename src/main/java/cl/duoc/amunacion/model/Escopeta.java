@@ -25,7 +25,7 @@ public class Escopeta extends Arma implements Entregable {
         setLargoCanon(largoCanon);
     }
 
-    /** Sobrecarga: reconstruye una escopeta ya almacenada, con su identificador. */
+//RECONSTRUYE ESCOPETA YA GUARDADA
     public Escopeta(int id, String marca, String modelo, int precio, int calibre, int largoCanon) {
         this(marca, modelo, precio, calibre, largoCanon);
         setId(id);

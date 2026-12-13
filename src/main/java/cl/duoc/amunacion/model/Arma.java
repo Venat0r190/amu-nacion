@@ -20,12 +20,12 @@ public abstract class Arma {
         setPrecio(precio);
     }
 
-    /** @return identificador (0 si aún no ha sido almacenada). */
+
     public int getId() {
         return id;
     }
 
-    /** @param id identificador asignado al almacenar el arma (no negativo). */
+
     public void setId(int id) {
         if (id < 0) {
             throw new DatoInvalidoException("El identificador no puede ser negativo.");
@@ -57,13 +57,13 @@ public abstract class Arma {
         this.precio = Validador.validarRango(precio, "precio", PRECIO_MIN, PRECIO_MAX);
     }
 
-    /** @return tipo del arma: "Escopeta" o "Rifle". */
+//RETURN ESCOPETA O RIFLE
     public abstract String getTipo();
 
-    /** @return letra con la que empieza el código de venta de este tipo (C5): E o R. */
+//LETRA CON LA QUE EMPIEZA CODIGO DE VENTA: R O E
     public abstract char getPrefijoCodigo();
 
-    /** @return costo de la revisión técnica, en pesos (C2). */
+//COSTO REVISION TECNICA
     public abstract int calcularCostoRevision();
 
     @Override

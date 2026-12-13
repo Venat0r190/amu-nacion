@@ -1,5 +1,7 @@
 package cl.duoc.amunacion;
 
+import cl.duoc.amunacion.dao.VentaDaoMySql;
+import cl.duoc.amunacion.dao.VentaRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -13,6 +15,9 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        // El repositorio debe existir antes de cargar la vista: MainController lo pide al crearse
+        VentaRepository.inicializar(new VentaDaoMySql());
+
         FXMLLoader loader = new FXMLLoader(App.class.getResource("main-view.fxml"));
         Parent root = loader.load();
 
