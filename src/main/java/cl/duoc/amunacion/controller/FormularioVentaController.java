@@ -1,5 +1,6 @@
 package cl.duoc.amunacion.controller;
 
+import cl.duoc.amunacion.dao.PersistenciaException;
 import cl.duoc.amunacion.model.DatoInvalidoException;
 import cl.duoc.amunacion.dao.VentaRepository;
 import cl.duoc.amunacion.model.Arma;
@@ -69,7 +70,7 @@ public class FormularioVentaController {
                 Rifle.CARGADOR_MIN, Rifle.CARGADOR_MAX, 5
         ));
 
-        // RF6: Al elegir el tipo, solo quedan habilitados y visibles los datos propios de ese tipo
+// AL ELEGIR TIPO, SLO QUEDAN HABILITADOS Y VISIBLES LOS DATOS DE ESE TIPO
         grupoTipoArma.selectedToggleProperty().addListener((obs, anterior, nuevo) -> {
             boolean esEscopeta = rbEscopeta.isSelected();
             panelEscopeta.setVisible(esEscopeta);
@@ -110,7 +111,7 @@ public class FormularioVentaController {
         lblTitulo.setText("Editar Venta " + venta.getCodigo());
         btnGuardar.setText("Actualizar");
 
-        // RF4 y C5: El código, cliente y tipo de arma no son editables
+//El código, cliente y tipo de arma no son editables
         cmbClienteExistente.setValue(venta.getCliente());
         cmbClienteExistente.setDisable(true);
         rellenarCamposCliente(venta.getCliente(), true);
@@ -198,6 +199,7 @@ public class FormularioVentaController {
 
             if (ventaEdicion == null) {
                 Cliente cliente;
+                boolean clienteNuevo = false;
                 if (cmbClienteExistente.getValue() instanceof Cliente existente) {
                     cliente = existente;
                 } else {
@@ -208,10 +210,18 @@ public class FormularioVentaController {
                             txtTelefono.getText(),
                             txtCredencial.getText()
                     );
-                    repositorio.registrarCliente(cliente);
+                    clienteNuevo = true;
                 }
 
+//PRIMERO SE VALIDA TODO Y LUEGO SE ESCRIBE
                 Venta nuevaVenta = new Venta(txtCodigo.getText(), armaConstruida, cliente);
+                if (repositorio.buscarPorCodigo(nuevaVenta.getCodigo()).isPresent()) {
+                    throw new DatoInvalidoException("Ya existe una venta con el código "
+                            + nuevaVenta.getCodigo());
+                }
+                if (clienteNuevo) {
+                    repositorio.registrarCliente(cliente);
+                }
                 repositorio.registrarVenta(nuevaVenta);
 
             } else {
@@ -223,7 +233,7 @@ public class FormularioVentaController {
             guardadoExitoso = true;
             cerrarVentana();
 
-        } catch (DatoInvalidoException | IllegalStateException e) {
+        } catch (DatoInvalidoException | IllegalStateException | PersistenciaException e) {
             lblError.setText(e.getMessage());
         }
     }

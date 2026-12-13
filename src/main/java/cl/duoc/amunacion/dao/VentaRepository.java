@@ -12,13 +12,18 @@ public class VentaRepository {
     private static VentaRepository instancia;
     private final VentaDao dao;
 
-    private VentaRepository() {
-        this.dao = new VentaDaoMemoria();
+    private VentaRepository(VentaDao dao) {this.dao = dao;}
+
+    public static void inicializar(VentaDao dao) {
+        if (dao == null) {
+            throw new IllegalArgumentException("Se necesita un VentaDao para crear el repositorio.");
+        }
+        instancia = new VentaRepository(dao);
     }
 
     public static VentaRepository getInstancia() {
         if (instancia == null) {
-            instancia = new VentaRepository();
+            throw new IllegalStateException("El repositorio no está inicializado");
         }
         return instancia;
     }

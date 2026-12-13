@@ -90,10 +90,7 @@ public class MainController {
         ));
     }
 
-    /**
-     * Variante I2: Asigna una clase CSS distinta a cada fila según el estado de la venta
-     * y la actualiza automáticamente cuando el estado cambia.
-     */
+//ASIGNA CLASE CSS DISTINTA A CADA FILA SEGUN EST. VENTA
     private void configurarEstilosPorEstado() {
         tablaVentas.setRowFactory(tv -> new TableRow<>() {
             @Override
@@ -155,9 +152,7 @@ public class MainController {
         actualizarContador();
     }
 
-    /**
-     * Regla R1: Un elemento en el último estado (Entregada) no puede avanzar, editarse ni eliminarse.
-     */
+//UN ELEMENTO EN ESTADO ENTREGADA NO PUEDE AVANZAR EDITARSE NI ELIMINARSE
     private void configurarSeleccionTabla() {
         tablaVentas.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionada) -> {
             if (seleccionada == null) {
