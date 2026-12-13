@@ -1,6 +1,6 @@
 
 
-CREATE DATABASE IF NOT EXIST amunacion CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+CREATE DATABASE IF NOT EXISTS amunacion CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE amunacion;
 
 --catalogo tipo armas
@@ -48,6 +48,15 @@ CREATE TABLE IF NOT EXISTS arma (
  AND calibre IS NULL AND largo_canon IS NULL)
     )
 );
+
+-- estado de venta
+CREATE TABLE IF NOT EXISTS estado_venta (
+     id_estado   INT         NOT NULL,
+     descripcion VARCHAR(20) NOT NULL,
+    CONSTRAINT pk_estado_venta PRIMARY KEY (id_estado),
+    CONSTRAINT uq_estado_venta_descripcion UNIQUE (descripcion)
+    );
+
 
 --tabla venta
 CREATE TABLE IF NOT EXISTS venta (
