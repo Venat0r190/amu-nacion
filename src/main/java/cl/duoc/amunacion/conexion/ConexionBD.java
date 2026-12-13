@@ -1,4 +1,4 @@
-package cl.duoc.amunacion.dao;
+package cl.duoc.amunacion.conexion;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
