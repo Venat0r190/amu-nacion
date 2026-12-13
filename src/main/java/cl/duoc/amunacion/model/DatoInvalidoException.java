@@ -1,4 +1,4 @@
-package cl.duoc.amunacion.dao;
+package cl.duoc.amunacion.model;
 
 public class DatoInvalidoException extends RuntimeException {
     private static final long serialVersionUID = 1L;

@@ -1,7 +1,5 @@
 package cl.duoc.amunacion.model;
 
-import cl.duoc.amunacion.dao.DatoInvalidoException;
-
 public abstract class Arma {
 
     public static final int MARCA_MIN = 2;

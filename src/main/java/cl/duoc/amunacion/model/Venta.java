@@ -1,7 +1,5 @@
 package cl.duoc.amunacion.model;
 
-import cl.duoc.amunacion.dao.DatoInvalidoException;
-
 public class Venta {
     private final String codigo;
     private final Cliente cliente;

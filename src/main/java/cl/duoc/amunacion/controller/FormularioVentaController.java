@@ -1,6 +1,6 @@
 package cl.duoc.amunacion.controller;
 
-import cl.duoc.amunacion.dao.DatoInvalidoException;
+import cl.duoc.amunacion.model.DatoInvalidoException;
 import cl.duoc.amunacion.dao.VentaRepository;
 import cl.duoc.amunacion.model.Arma;
 import cl.duoc.amunacion.model.Cliente;

@@ -1,7 +1,5 @@
 package cl.duoc.amunacion.model;
 
-import cl.duoc.amunacion.dao.DatoInvalidoException;
-
 import java.util.List;
 
 public final class Validador {

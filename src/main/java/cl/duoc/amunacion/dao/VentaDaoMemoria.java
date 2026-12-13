@@ -1,10 +1,6 @@
 package cl.duoc.amunacion.dao;
 
-import cl.duoc.amunacion.model.Cliente;
-import cl.duoc.amunacion.model.Escopeta;
-import cl.duoc.amunacion.model.EstadoVenta;
-import cl.duoc.amunacion.model.Rifle;
-import cl.duoc.amunacion.model.Venta;
+import cl.duoc.amunacion.model.*;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

@@ -1,7 +1,5 @@
 package cl.duoc.amunacion.model;
 
-import cl.duoc.amunacion.dao.DatoInvalidoException;
-
 public enum EstadoVenta {
     EN_TRAMITE("En trámite"),
     AUTORIZADA("Autorizada"),

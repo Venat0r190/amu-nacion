@@ -1,7 +1,5 @@
 package cl.duoc.amunacion.model;
 
-import cl.duoc.amunacion.dao.DatoInvalidoException;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
